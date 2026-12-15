@@ -73,6 +73,12 @@ button.fertig{background:#1F7A3D}
 @keyframes mxHoch{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@keyframes mxBlende{from{opacity:0}to{opacity:1}}
 @media(min-width:700px){.mxFenster{top:50%;bottom:auto;transform:translateY(-50%);border-radius:22px;width:calc(100% - 48px);padding:20px}.mxFenster.auf{animation:mxMitte .2s ease-out}}
 @keyframes mxMitte{from{transform:translateY(-46%);opacity:0}to{transform:translateY(-50%);opacity:1}}
+/* Fenster gleiten beim Schließen hinaus (15.12.2026, Runde M, Tempo 15): 0,18 s, nur in der neuen Ansicht (alte bleibt gleich), nur transform und opacity, Tippen geht schon durch */
+html.nxNeu .mxFenster.mxRaus:not(.auf){display:block;pointer-events:none;animation:mxRunter .18s ease-in forwards}
+@keyframes mxRunter{from{transform:none;opacity:1}to{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){html.nxNeu .mxFenster.mxRaus:not(.auf){animation-name:mxMitteRaus}}
+@keyframes mxMitteRaus{from{transform:translateY(-50%);opacity:1}to{transform:translateY(-46%);opacity:0}}
+@media(prefers-reduced-motion:reduce){html.nxNeu .mxFenster.mxRaus:not(.auf){display:none;animation:none}}
 .mxKopf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .mxKopf h3{font-size:19px;font-weight:900;margin:0;color:#1C1C1E}
 .mxZu{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;background:#F2F2F4;font-size:17px;font-weight:800;cursor:pointer;color:#1C1C1E;font-family:inherit}
